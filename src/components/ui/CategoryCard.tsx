@@ -47,7 +47,10 @@ export default function CategoryCard({
         </span>
         <span className="sleeve-name">{category.name}</span>
         <span className="sleeve-blurb">{category.blurb}</span>
-        <span className="sleeve-count">{count} cards</span>
+        <span className="sleeve-count" aria-hidden="true">
+          <span className="sleeve-count-num">{count}</span>
+          <span className="sleeve-count-label">cards</span>
+        </span>
       </span>
       <span className="sleeve-sticker" aria-hidden="true">
         IN!
