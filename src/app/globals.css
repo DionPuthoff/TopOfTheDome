@@ -704,6 +704,9 @@ p {
   line-height: 1.4;
   text-align: left;
 }
+.notice-short {
+  display: none;
+}
 .notice strong {
   display: block;
   font-family: var(--f-label);
@@ -2203,6 +2206,136 @@ p {
   }
   .screen-kicker {
     letter-spacing: 0.1em;
+  }
+}
+
+/* ---------- between rounds: columns that hold the layout ---------- */
+
+.results-main,
+.results-col,
+.ready-cols,
+.ready-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: inherit;
+}
+
+/* Landscape phones: side by side, so the next-round button never needs a scroll */
+@media (orientation: landscape) and (max-height: 540px) {
+  .results {
+    padding: calc(8px + var(--safe-top)) calc(18px + var(--safe-right)) calc(10px + var(--safe-bottom))
+      calc(18px + var(--safe-left));
+  }
+  .results .menu-inner {
+    max-width: 860px;
+    gap: 8px;
+  }
+  .results-main {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 40px);
+    min-height: calc(100dvh - 22px - var(--safe-top) - var(--safe-bottom));
+  }
+  .results-col {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 8px;
+  }
+  .results-title {
+    font-size: clamp(2rem, 9vh, 2.8rem);
+  }
+  .score-badge {
+    width: clamp(92px, 30vh, 130px);
+  }
+  .score-badge-num {
+    font-size: clamp(2rem, 10vh, 3rem);
+  }
+  .score-badge-label {
+    font-size: 0.68rem;
+  }
+  .scoreboard ol {
+    grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+  }
+  .scoreboard li {
+    font-size: 0.64rem;
+  }
+  .score-badge-smiley {
+    width: 40px;
+    height: 40px;
+    top: -14px;
+    right: -12px;
+  }
+  .stat {
+    width: clamp(64px, 11vw, 88px);
+    padding: 6px 4px;
+  }
+  .results-verdict {
+    font-size: 0.95rem;
+  }
+  .scoreboard {
+    padding: 6px 10px 8px;
+  }
+  .scoreboard h2 {
+    display: none;
+  }
+  .results-actions {
+    gap: 12px;
+  }
+  .results-actions .btn--xl {
+    min-height: 62px;
+    font-size: clamp(1.3rem, 6vh, 1.7rem);
+  }
+  .results-actions .btn--md {
+    min-height: 44px;
+  }
+
+  .ready-inner {
+    max-width: 900px;
+    justify-content: center;
+    padding-top: calc(58px + var(--safe-top));
+    padding-bottom: calc(10px + var(--safe-bottom));
+  }
+  .ready-top {
+    top: calc(8px + var(--safe-top));
+  }
+  .ready-cols {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(16px, 4vw, 40px);
+  }
+  .ready-col {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 10px;
+  }
+  .ready-title {
+    margin-top: 0;
+    font-size: clamp(2.4rem, 13vh, 3.4rem);
+  }
+  .ready-art {
+    width: clamp(100px, 34vh, 170px) !important;
+  }
+  .ready-lede {
+    display: none;
+  }
+  .ready-col .notice-long {
+    display: none;
+  }
+  .ready-col .notice-short {
+    display: block;
+  }
+  .ready-shout {
+    font-size: 0.95rem;
+  }
+  .ready-col .notice {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+  }
+  .ready-col .notice strong {
+    font-size: 0.95rem;
   }
 }
 

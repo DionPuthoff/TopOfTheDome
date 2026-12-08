@@ -46,6 +46,8 @@ export default function ResultsScreen({
       <Backdrop variant="tealDeep" />
       <Confetti />
       <div className="menu-inner results-inner">
+        <div className="results-main">
+        <div className="results-col results-col--score">
         <h1 className="results-title" aria-label="Time's up!">
           <Fit slack={0.9}>TIME&apos;S UP!</Fit>
         </h1>
@@ -68,6 +70,9 @@ export default function ResultsScreen({
           </div>
         </div>
         <p className="results-verdict">{verdict(correct)}</p>
+        </div>
+
+        <div className="results-col results-col--next">
 
         {teams > 1 && (
           <div className="scoreboard">
@@ -90,6 +95,8 @@ export default function ResultsScreen({
           <Button tone="cream" size="md" onClick={() => setConfirmHome(true)}>
             RETURN HOME
           </Button>
+        </div>
+        </div>
         </div>
 
         {round.results.length > 0 && (

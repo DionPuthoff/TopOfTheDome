@@ -363,12 +363,16 @@ function ReadyView({
           )}
         </div>
 
+        <div className="ready-cols">
+        <div className="ready-col ready-col--art">
         <h1 className="ready-title">
           <Fit slack={0.88}>
             <span>GET</span> <span>READY!</span>
           </Fit>
         </h1>
         <PhoneHead mode="hold" size={200} className="ready-art" />
+        </div>
+        <div className="ready-col ready-col--go">
         <p className="ready-lede">Hold your phone against your forehead with the screen facing your friends.</p>
         <p className="ready-shout">Your friends explain. You guess!</p>
 
@@ -380,7 +384,8 @@ function ReadyView({
           {tilt !== "checking" && tilt !== "available" && (
             <div className="notice">
               <strong>{availabilityCopy[tilt].title}</strong>
-              <p>{availabilityCopy[tilt].body}</p>
+              <p className="notice-long">{availabilityCopy[tilt].body}</p>
+              <p className="notice-short">{availabilityCopy[tilt].short}</p>
             </div>
           )}
         </div>
@@ -388,6 +393,8 @@ function ReadyView({
         <Button tone="primary" size="xl" bounce onClick={onStart} icon={<PlayIcon />}>
           {tilt === "available" ? "START NOW" : "START"}
         </Button>
+        </div>
+        </div>
       </div>
     </section>
   );

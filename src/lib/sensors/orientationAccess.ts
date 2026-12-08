@@ -82,17 +82,20 @@ export function requestTiltAccess(): Promise<TiltAvailability> {
   });
 }
 
-export const availabilityCopy: Record<Exclude<TiltAvailability, "available">, { title: string; body: string }> = {
+export const availabilityCopy: Record<Exclude<TiltAvailability, "available">, { title: string; body: string; short: string }> = {
   denied: {
     title: "Tilt is switched off",
+    short: "Tap controls are on. Allow Motion & Orientation access to use tilt.",
     body: "Motion access was blocked, so tap controls are on. iPhone: fully close this tab, reopen it and tap Allow when asked (also check Settings → Apps → Safari → Motion & Orientation Access). Android: tap the icon by the address bar → Permissions → Motion sensors → Allow.",
   },
   unsupported: {
     title: "No tilt sensor here",
+    short: "This device isn't sending motion data, so tap controls are on.",
     body: "This device or browser isn't sending motion data (common on laptops and some in-app browsers). Tap controls are on instead.",
   },
   insecure: {
     title: "Tilt needs HTTPS",
+    short: "Open the https:// link to use tilt. Tap controls are on for now.",
     body: "Phones only share motion sensors with secure (https://) pages. Open the deployed https link — tap controls are on for now.",
   },
 };
