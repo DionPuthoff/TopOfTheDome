@@ -7,6 +7,7 @@ import PhoneHead from "@/components/decor/PhoneHead";
 import { Star, Sunburst } from "@/components/decor/shapes";
 import { CATEGORY_BY_ID } from "@/data/categories";
 import Button, { IconButton } from "@/components/ui/Button";
+import Fit from "@/components/ui/Fit";
 import FitText from "@/components/ui/FitText";
 import { CheckIcon, CloseIcon, PauseIcon, PlayIcon, SkipIcon } from "@/components/ui/Icons";
 import Timer from "@/components/ui/Timer";
@@ -177,14 +178,15 @@ export default function RoundScreen({
         sfx.skip();
         haptics.skip();
       }
+      // Swap in the next card right away, underneath the opaque overlay, so
+      // when the overlay fades it reveals the new word, never the old one.
+      const next = drawCard();
+      cardRef.current = next;
+      setCard(next);
+      setCardNo((n) => n + 1);
       setFeedback({ kind: a, key: Date.now() });
       feedbackTimer.current = window.setTimeout(() => {
         feedbackTimer.current = null;
-        if (phaseRef.current !== "play" && phaseRef.current !== "paused") return;
-        const next = drawCard();
-        cardRef.current = next;
-        setCard(next);
-        setCardNo((n) => n + 1);
         setFeedback(null);
       }, motion.feedbackMs);
     },
@@ -280,10 +282,10 @@ export default function RoundScreen({
       {showTapButtons && phase === "play" && (
         <div className="tap-controls">
           <button type="button" className="tap tap--skip" onClick={() => handleAction("skip")}>
-            <SkipIcon /> SKIP
+            <SkipIcon /> <Fit>SKIP</Fit>
           </button>
           <button type="button" className="tap tap--correct" onClick={() => handleAction("correct")}>
-            <CheckIcon /> CORRECT
+            <CheckIcon /> <Fit>CORRECT</Fit>
           </button>
         </div>
       )}
@@ -293,7 +295,9 @@ export default function RoundScreen({
           <div className="flash-rays">
             <Sunburst size="100%" fill={color.cream} rays={24} />
           </div>
-          <span className="flash-text">{feedback.kind === "correct" ? "CORRECT!" : "SKIPPED!"}</span>
+          <span className="flash-text">
+            <Fit slack={0.9}>{feedback.kind === "correct" ? "CORRECT!" : "SKIPPED!"}</Fit>
+          </span>
         </div>
       )}
 
@@ -352,11 +356,17 @@ function ReadyView({
           <IconButton label="Back to setup" onClick={onBack}>
             <CloseIcon />
           </IconButton>
-          {teams > 1 && <span className="team-chip">TEAM {team + 1}, YOU&apos;RE UP</span>}
+          {teams > 1 && (
+            <span className="team-chip">
+              <Fit>TEAM {team + 1}, YOU&apos;RE UP</Fit>
+            </span>
+          )}
         </div>
 
         <h1 className="ready-title">
-          <span>GET</span> <span>READY!</span>
+          <Fit slack={0.88}>
+            <span>GET</span> <span>READY!</span>
+          </Fit>
         </h1>
         <PhoneHead mode="hold" size={200} className="ready-art" />
         <p className="ready-lede">Hold your phone against your forehead with the screen facing your friends.</p>

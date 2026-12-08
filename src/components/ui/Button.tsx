@@ -1,6 +1,7 @@
 "use client";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { sfx } from "@/lib/feedback/audio";
+import Fit from "./Fit";
 
 type Tone = "primary" | "pink" | "orange" | "teal" | "lime" | "cream" | "rose" | "tealDeep";
 
@@ -37,7 +38,9 @@ export default function Button({
       {...rest}
     >
       {icon && <span className="btn-icon">{icon}</span>}
-      <span className="btn-label">{children}</span>
+      <span className="btn-label">
+        <Fit>{children}</Fit>
+      </span>
     </button>
   );
 }

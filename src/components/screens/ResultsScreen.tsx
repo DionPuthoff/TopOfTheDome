@@ -2,10 +2,10 @@
 import { useEffect } from "react";
 import Backdrop from "@/components/decor/Backdrop";
 import Confetti from "@/components/decor/Confetti";
-import { Smiley, Squiggle } from "@/components/decor/shapes";
+import { Smiley } from "@/components/decor/shapes";
 import Button from "@/components/ui/Button";
+import Fit from "@/components/ui/Fit";
 import { PlayIcon } from "@/components/ui/Icons";
-import { color } from "@/lib/design/tokens";
 import { sfx } from "@/lib/feedback/audio";
 import { tally, type RoundResult } from "@/lib/game/types";
 
@@ -43,31 +43,29 @@ export default function ResultsScreen({
     <section className="screen menu-screen results">
       <Backdrop variant="tealDeep" />
       <Confetti />
-      <div className="menu-inner">
+      <div className="menu-inner results-inner">
         <h1 className="results-title" aria-label="Time's up!">
-          <span>TIME&apos;S</span>
-          <span>UP!</span>
+          <Fit slack={0.9}>TIME&apos;S UP!</Fit>
         </h1>
         {teams > 1 && <p className="results-team">Team {round.team + 1}</p>}
 
-        <div className="score-badge">
-          <Smiley size={70} className="score-badge-smiley" />
-          <span className="score-badge-num">{correct}</span>
-          <span className="score-badge-label">{correct === 1 ? "point" : "points"}</span>
-        </div>
-        <p className="results-verdict">{verdict(correct)}</p>
-        <Squiggle width={120} stroke={color.mustard} className="results-squiggle" />
-
-        <div className="stat-row">
+        {/* The headline: points front and centre, correct / skipped flanking it */}
+        <div className="score-row">
           <div className="stat stat--correct">
             <span className="stat-num">{correct}</span>
             <span className="stat-label">Correct</span>
+          </div>
+          <div className="score-badge" aria-label={`${correct} ${correct === 1 ? "point" : "points"}`}>
+            <Smiley size={52} className="score-badge-smiley" />
+            <span className="score-badge-num">{correct}</span>
+            <span className="score-badge-label">{correct === 1 ? "point" : "points"}</span>
           </div>
           <div className="stat stat--skip">
             <span className="stat-num">{skipped}</span>
             <span className="stat-label">Skipped</span>
           </div>
         </div>
+        <p className="results-verdict">{verdict(correct)}</p>
 
         {teams > 1 && (
           <div className="scoreboard">
@@ -83,6 +81,15 @@ export default function ResultsScreen({
           </div>
         )}
 
+        <div className="results-actions">
+          <Button tone="primary" size="xl" bounce onClick={onPlayAgain} icon={<PlayIcon />}>
+            {teams > 1 ? `TEAM ${nextTeam + 1}, GO!` : "PLAY AGAIN"}
+          </Button>
+          <Button tone="cream" size="md" onClick={onHome}>
+            RETURN HOME
+          </Button>
+        </div>
+
         {round.results.length > 0 && (
           <div className="word-log">
             <h2>The tape</h2>
@@ -95,15 +102,6 @@ export default function ResultsScreen({
             </ul>
           </div>
         )}
-
-        <div className="menu-footer menu-footer--stack">
-          <Button tone="primary" size="xl" bounce onClick={onPlayAgain} icon={<PlayIcon />}>
-            {teams > 1 ? `TEAM ${nextTeam + 1}, GO!` : "PLAY AGAIN"}
-          </Button>
-          <Button tone="cream" size="md" onClick={onHome}>
-            RETURN HOME
-          </Button>
-        </div>
       </div>
     </section>
   );

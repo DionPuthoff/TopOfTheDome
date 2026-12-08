@@ -2,6 +2,7 @@
 import Backdrop from "@/components/decor/Backdrop";
 import Logo from "@/components/decor/Logo";
 import Button from "@/components/ui/Button";
+import Fit from "@/components/ui/Fit";
 
 export default function HomeScreen({
   onPlay,
@@ -16,7 +17,9 @@ export default function HomeScreen({
     <section className="screen home">
       <Backdrop variant="home" />
       <div className="home-inner">
-        <p className="home-kicker">Vol. 1 · Far-out party game</p>
+        <p className="home-kicker">
+          <Fit>Vol. 1 · Far-out party game</Fit>
+        </p>
         <Logo />
         <p className="home-tagline">GET YOUR HEAD IN THE GAME.</p>
         <div className="home-actions">
