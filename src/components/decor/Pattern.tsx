@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { PatternKind } from "@/lib/design/tokens";
 import { WavyChecker } from "./shapes";
+import { spiralPaths } from "./spiral";
 
 interface PatternProps {
   kind: PatternKind;
@@ -32,6 +33,10 @@ export default function Pattern({ kind, ink, bg, className, style, strength = 0.
     <svg {...common} viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
       <rect width="200" height="200" fill={bg} />
       <g opacity={strength} fill={ink} stroke={ink}>
+        {kind === "spiral" &&
+          spiralPaths(100, 100, 320, 16, 1.8)
+            .filter((_, i) => i % 2 === 0)
+            .map((d, i) => <path key={i} d={d} stroke="none" />)}
         {kind === "sunburst" &&
           Array.from({ length: 18 }, (_, i) => (
             <path key={i} d="M100 100 L92 -140 L108 -140 Z" transform={`rotate(${i * 20} 100 100)`} stroke="none" />

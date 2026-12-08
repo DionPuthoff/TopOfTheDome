@@ -43,7 +43,7 @@ export default function CategoryScreen({
 
   return (
     <section className="screen menu-screen">
-      <Backdrop variant="purple" floaters={false} />
+      <Backdrop variant="tealDeep" floaters={false} />
       <div className="menu-inner menu-inner--wide">
         <ScreenHeader title="Pick your Records" kicker="Choose one or a stack" onBack={onBack} />
 
@@ -77,7 +77,7 @@ export default function CategoryScreen({
             </span>
           )}
         </div>
-        <Button tone="mustard" size="lg" onClick={onNext} disabled={valid.length === 0}>
+        <Button tone="primary" size="lg" onClick={onNext} disabled={valid.length === 0}>
           NEXT
         </Button>
       </div>

@@ -103,7 +103,7 @@ const ILLOS: Record<IlloKind, ReactNode> = {
   ),
   bust: (
     <g {...S}>
-      <path d="M22 90 Q22 66 40 62 L60 62 Q78 66 78 90 Z" fill={c.lavender} />
+      <path d="M22 90 Q22 66 40 62 L60 62 Q78 66 78 90 Z" fill={c.rose} />
       <path d="M50 64 C34 64 28 50 30 36 C32 20 44 14 54 16 C66 18 72 30 70 42 C68 56 62 64 50 64 Z" fill={c.cream} />
       <path d="M30 34 Q28 12 52 12 Q74 12 72 34 Q64 24 50 26 Q38 26 30 34 Z" fill={c.brown} />
       <path d="M58 40 Q62 46 58 48" fill="none" strokeWidth={3.5} />

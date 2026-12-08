@@ -41,7 +41,7 @@ export default function ResultsScreen({
 
   return (
     <section className="screen menu-screen results">
-      <Backdrop variant="purple" />
+      <Backdrop variant="tealDeep" />
       <Confetti />
       <div className="menu-inner">
         <h1 className="results-title" aria-label="Time's up!">
@@ -97,7 +97,7 @@ export default function ResultsScreen({
         )}
 
         <div className="menu-footer menu-footer--stack">
-          <Button tone="mustard" size="xl" bounce onClick={onPlayAgain} icon={<PlayIcon />}>
+          <Button tone="primary" size="xl" bounce onClick={onPlayAgain} icon={<PlayIcon />}>
             {teams > 1 ? `TEAM ${nextTeam + 1}, GO!` : "PLAY AGAIN"}
           </Button>
           <Button tone="cream" size="md" onClick={onHome}>

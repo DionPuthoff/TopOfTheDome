@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#593B8F"/>
-  <g transform="translate(256 400)" stroke="#30201E" stroke-width="12">
-    <path d="M-200 0 A200 200 0 0 1 200 0 Z" fill="#E94E91"/>
-    <path d="M-162 0 A162 162 0 0 1 162 0 Z" fill="#E66B35"/>
+  <rect width="512" height="512" rx="96" fill="#3DB5B0"/>
+  <g transform="translate(256 400)" stroke="#5A3A2E" stroke-width="12">
+    <path d="M-200 0 A200 200 0 0 1 200 0 Z" fill="#E31C79"/>
+    <path d="M-162 0 A162 162 0 0 1 162 0 Z" fill="#EE5A24"/>
     <path d="M-124 0 A124 124 0 0 1 124 0 Z" fill="#F2C14E"/>
-    <path d="M-86 0 A86 86 0 0 1 86 0 Z" fill="#4CA99A"/>
-    <path d="M-48 0 A48 48 0 0 1 48 0 Z" fill="#F7E9C9"/>
+    <path d="M-86 0 A86 86 0 0 1 86 0 Z" fill="#A9C84B"/>
+    <path d="M-48 0 A48 48 0 0 1 48 0 Z" fill="#FBF2DE"/>
   </g>
-  <rect x="40" y="394" width="432" height="16" rx="8" fill="#30201E"/>
-  <polygon points="256,70 279,128 341,131 293,170 309,230 256,196 203,230 219,170 171,131 233,128" fill="#F2C14E" stroke="#30201E" stroke-width="12" stroke-linejoin="round"/>
+  <rect x="40" y="394" width="432" height="16" rx="8" fill="#5A3A2E"/>
+  <polygon points="256,70 279,128 341,131 293,170 309,230 256,196 203,230 219,170 171,131 233,128" fill="#F2C14E" stroke="#5A3A2E" stroke-width="12" stroke-linejoin="round"/>
 </svg>

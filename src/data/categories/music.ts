@@ -5,7 +5,7 @@ export default defineCategory({
   id: "music",
   name: "Music & Artists",
   blurb: "Hum it. Don't say it.",
-  sleeve: { bg: color.pink, ink: color.purple, text: color.cream, pattern: "rings" },
+  sleeve: { bg: color.pink, ink: color.tealDeep, text: color.cream, pattern: "rings" },
   illo: "vinyl",
   words: {
     easy: [

@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Backdrop from "@/components/decor/Backdrop";
+import Grain from "@/components/decor/Grain";
 import Pattern from "@/components/decor/Pattern";
 import PhoneHead from "@/components/decor/PhoneHead";
 import { Star, Sunburst } from "@/components/decor/shapes";
@@ -254,6 +255,7 @@ export default function RoundScreen({
     <section className={`screen play ${showTapButtons ? "has-taps" : ""}`} style={cardStyle} onContextMenu={(e) => e.preventDefault()}>
       <div key={card?.id ?? "none"} className="play-card">
         <Pattern kind={theme.pattern} ink={theme.ink} bg={theme.bg} strength={0.22} />
+        <Grain opacity={0.18} />
       </div>
 
       <header className="play-hud">
@@ -303,7 +305,7 @@ export default function RoundScreen({
               {Math.ceil(remainingRef.current / 1000)}s left · {correctCount} correct
             </p>
             <Button
-              tone="mustard"
+              tone="primary"
               size="lg"
               icon={<PlayIcon />}
               onClick={() => {
@@ -373,7 +375,7 @@ function ReadyView({
           )}
         </div>
 
-        <Button tone="mustard" size="xl" bounce onClick={onStart} icon={<PlayIcon />}>
+        <Button tone="primary" size="xl" bounce onClick={onStart} icon={<PlayIcon />}>
           {tilt === "available" ? "START NOW" : "START"}
         </Button>
       </div>

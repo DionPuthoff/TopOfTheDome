@@ -5,7 +5,7 @@ export default defineCategory({
   id: "food-drinks",
   name: "Food & Drinks",
   blurb: "Snack attack",
-  sleeve: { bg: color.orange, ink: color.mustard, text: color.cream, pattern: "checker" },
+  sleeve: { bg: color.orange, ink: color.mustard, text: color.cream, pattern: "spiral" },
   illo: "pizza",
   words: {
     easy: [

@@ -5,7 +5,7 @@ export default defineCategory({
   id: "movies-tv",
   name: "Movies & TV",
   blurb: "Lights, camera, charades",
-  sleeve: { bg: color.purple, ink: color.lavender, text: color.mustard, pattern: "sunburst" },
+  sleeve: { bg: color.tealDeep, ink: color.rose, text: color.mustard, pattern: "sunburst" },
   illo: "clapper",
   words: {
     easy: [

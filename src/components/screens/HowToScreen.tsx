@@ -55,7 +55,7 @@ export default function HowToScreen({ onBack, onPlay }: { onBack: () => void; on
         </p>
 
         <div className="menu-footer">
-          <Button tone="mustard" size="lg" bounce onClick={onPlay} icon={<PlayIcon />}>
+          <Button tone="primary" size="lg" bounce onClick={onPlay} icon={<PlayIcon />}>
             LET&apos;S PLAY
           </Button>
         </div>

@@ -2,7 +2,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { sfx } from "@/lib/feedback/audio";
 
-type Tone = "mustard" | "pink" | "orange" | "teal" | "cream" | "lavender" | "purple";
+type Tone = "primary" | "pink" | "orange" | "teal" | "lime" | "cream" | "rose" | "tealDeep";
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   tone?: Tone;
@@ -15,7 +15,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 /** Chunky, slightly lopsided poster button with a hard offset shadow. */
 export default function Button({
-  tone = "mustard",
+  tone = "primary",
   size = "lg",
   bounce = false,
   icon,

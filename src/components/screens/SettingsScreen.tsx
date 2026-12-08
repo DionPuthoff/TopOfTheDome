@@ -109,7 +109,7 @@ function TiltTester({ sensitivity }: { sensitivity: Sensitivity }) {
         <>
           <p className="field-hint">Hold the phone upright on your forehead (or in front of you) and nod. We&apos;ll show what the game sees.</p>
           <Button
-            tone="lavender"
+            tone="rose"
             size="md"
             onClick={() => {
               setState("checking");

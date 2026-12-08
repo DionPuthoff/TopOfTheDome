@@ -1,15 +1,18 @@
 import type { CSSProperties } from "react";
 import { color } from "@/lib/design/tokens";
-import { Blob, Flower, Smiley, Star, Sunburst, WavyChecker } from "./shapes";
+import Grain from "./Grain";
+import { Flower, Smiley, Star } from "./shapes";
+import { spiralPaths } from "./spiral";
 
-type Variant = "home" | "purple" | "orange" | "teal" | "pink";
+type Variant = "home" | "tealDeep" | "orange" | "teal" | "pink";
 
-const BASE: Record<Variant, { bg: string; rays: string; blobA: string; blobB: string }> = {
-  home: { bg: color.purple, rays: "#6A4AA3", blobA: color.pink, blobB: color.orange },
-  purple: { bg: color.purple, rays: "#654599", blobA: color.lavender, blobB: color.pink },
-  orange: { bg: color.orange, rays: "#EE7C48", blobA: color.mustard, blobB: color.pink },
-  teal: { bg: color.teal, rays: "#58B5A6", blobA: color.mustard, blobB: color.lavender },
-  pink: { bg: color.pink, rays: "#EE62A0", blobA: color.mustard, blobB: color.purple },
+/** Each screen gets the same spiral in its own color order so screens feel related but distinct. */
+const VARIANTS: Record<Variant, { bands: string[]; cy: number; twist: number }> = {
+  home: { bands: [color.pink, color.rose, color.orange, color.lime, color.teal], cy: 350, twist: 2 },
+  tealDeep: { bands: [color.tealDeep, color.teal, color.tealDeep, color.lime], cy: 300, twist: 1.8 },
+  orange: { bands: [color.orange, color.mustard, color.rose, color.orange, color.pink], cy: 260, twist: 2.2 },
+  teal: { bands: [color.teal, color.lime, color.teal, color.rose], cy: 330, twist: 2 },
+  pink: { bands: [color.pink, color.rose, color.pink, color.orange], cy: 330, twist: 2.4 },
 };
 
 interface Floater {
@@ -23,40 +26,35 @@ interface Floater {
 }
 
 const DEFAULT_FLOATERS: Floater[] = [
-  { kind: "flower", top: "7%", left: "6%", size: 54, delay: 0, dur: 7, fill: color.pink },
-  { kind: "star", top: "12%", left: "80%", size: 44, delay: 1.2, dur: 6 },
-  { kind: "star", top: "38%", left: "88%", size: 28, delay: 0.4, dur: 5, fill: color.cream },
-  { kind: "flower", top: "56%", left: "2%", size: 40, delay: 2, dur: 8, fill: color.teal },
-  { kind: "smiley", top: "74%", left: "80%", size: 58, delay: 0.8, dur: 9 },
-  { kind: "star", top: "84%", left: "10%", size: 34, delay: 1.6, dur: 6, fill: color.pink },
+  { kind: "flower", top: "11%", left: "4%", size: 58, delay: 0, dur: 7, fill: color.pink },
+  { kind: "star", top: "15%", left: "82%", size: 36, delay: 1.2, dur: 6, fill: color.mustard },
+  { kind: "flower", top: "63%", left: "79%", size: 66, delay: 0.6, dur: 8, fill: color.mustard },
+  { kind: "smiley", top: "70%", left: "5%", size: 56, delay: 1.6, dur: 9 },
+  { kind: "star", top: "44%", left: "90%", size: 24, delay: 0.3, dur: 5, fill: color.cream },
 ];
 
 /**
- * Animated psychedelic backdrop for menu screens. Everything moves with
- * transform only so it stays smooth on phones.
+ * Full-screen Haze Bloom backdrop: a slowly turning spiral of outlined
+ * color bands, floating flowers, and paper grain on top.
  */
 export default function Backdrop({
-  variant = "purple",
+  variant = "home",
   floaters = DEFAULT_FLOATERS,
-  checkerFloor = false,
 }: {
   variant?: Variant;
   floaters?: Floater[] | false;
-  checkerFloor?: boolean;
 }) {
-  const b = BASE[variant];
+  const v = VARIANTS[variant];
+  const paths = spiralPaths(195, v.cy, 1000, v.bands.length * 4, v.twist);
   return (
-    <div className="backdrop" style={{ background: b.bg }} aria-hidden="true">
-      <div className="backdrop-rays">
-        <Sunburst size="100%" fill={b.rays} rays={28} />
-      </div>
-      <Blob className="backdrop-blob backdrop-blob--a" fill={b.blobA} variant={0} size="70vmin" />
-      <Blob className="backdrop-blob backdrop-blob--b" fill={b.blobB} variant={2} size="60vmin" />
-      {checkerFloor && (
-        <div className="backdrop-floor">
-          <WavyChecker a={color.cream} b={color.brown} cols={10} rows={4} amp={4} freq={1.2} style={{ width: "100%", height: "100%" }} />
-        </div>
-      )}
+    <div className="backdrop" style={{ background: v.bands[0] }} aria-hidden="true">
+      <svg className="backdrop-spiral" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+        <g className="backdrop-spiral-spin" style={{ transformOrigin: `195px ${v.cy}px` } as CSSProperties}>
+          {paths.map((d, i) => (
+            <path key={i} d={d} fill={v.bands[i % v.bands.length]} stroke={color.brown} strokeWidth={2} />
+          ))}
+        </g>
+      </svg>
       {floaters &&
         floaters.map((f, i) => {
           const style = {
@@ -73,6 +71,7 @@ export default function Backdrop({
             </div>
           );
         })}
+      <Grain />
     </div>
   );
 }

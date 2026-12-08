@@ -80,7 +80,7 @@ const BLOBS = [
   "M40 8C60 -2 90 10 94 36C98 60 88 88 60 94C34 100 8 84 4 58C0 34 20 18 40 8Z",
 ];
 
-export function Blob({ size = 120, className, style, fill = color.lavender, variant = 0 }: ShapeProps & { variant?: number }) {
+export function Blob({ size = 120, className, style, fill = color.rose, variant = 0 }: ShapeProps & { variant?: number }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} style={style} aria-hidden="true">
       <path d={BLOBS[variant % BLOBS.length]} fill={fill} />
@@ -189,7 +189,7 @@ export function WavyChecker({
 export function RainbowDome({
   className,
   style,
-  colors = [color.pink, color.orange, color.mustard, color.teal, color.lavender],
+  colors = [color.pink, color.orange, color.mustard, color.teal, color.rose],
 }: {
   className?: string;
   style?: CSSProperties;

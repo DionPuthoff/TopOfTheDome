@@ -4,20 +4,27 @@
    ========================================================= */
 
 :root {
-  --orange: #e66b35;
+  /* Haze Bloom palette */
+  --pink: #e31c79;
+  --rose: #e7a08d;
+  --orange: #ee5a24;
+  --lime: #a9c84b;
+  --teal: #3db5b0;
+  --teal-ol: #1e9a92;
+  --teal-deep: #126f69;
   --mustard: #f2c14e;
-  --pink: #e94e91;
-  --purple: #593b8f;
-  --lavender: #a58be8;
-  --teal: #4ca99a;
-  --cream: #f7e9c9;
-  --brown: #30201e;
+  --cream: #fbf2de;
+  --brown: #5a3a2e;
 
-  --f-chunk: var(--font-bungee), "Bungee", "Arial Black", Impact, sans-serif;
-  --f-shade: var(--font-bungee-shade), "Bungee Shade", var(--f-chunk);
-  --f-groovy: var(--font-fraunces), "Fraunces", "Cooper Black", Georgia, serif;
+  --f-chunk: var(--font-bowlby), "Bowlby One", "Arial Black", Impact, sans-serif;
+  --f-groovy: var(--font-sansita), "Sansita Swashed", "Cooper Black", Georgia, serif;
   --f-ui: var(--font-righteous), "Righteous", "Trebuchet MS", system-ui, sans-serif;
-  --f-label: var(--font-lilita), "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --f-label: var(--f-chunk);
+
+  /* Lettering: cream type, teal outline, deep-teal 3D drop (generated stacks) */
+  --ts-xl: 5.0px 0.0px 0 var(--teal-ol), 4.6px 1.9px 0 var(--teal-ol), 3.5px 3.5px 0 var(--teal-ol), 1.9px 4.6px 0 var(--teal-ol), 0.0px 5.0px 0 var(--teal-ol), -1.9px 4.6px 0 var(--teal-ol), -3.5px 3.5px 0 var(--teal-ol), -4.6px 1.9px 0 var(--teal-ol), -5.0px 0.0px 0 var(--teal-ol), -4.6px -1.9px 0 var(--teal-ol), -3.5px -3.5px 0 var(--teal-ol), -1.9px -4.6px 0 var(--teal-ol), 0px -5.0px 0 var(--teal-ol), 1.9px -4.6px 0 var(--teal-ol), 3.5px -3.5px 0 var(--teal-ol), 4.6px -1.9px 0 var(--teal-ol), 3.0px 0.0px 0 var(--teal-ol), 2.1px 2.1px 0 var(--teal-ol), 0.0px 3.0px 0 var(--teal-ol), -2.1px 2.1px 0 var(--teal-ol), -3.0px 0.0px 0 var(--teal-ol), -2.1px -2.1px 0 var(--teal-ol), 0px -3.0px 0 var(--teal-ol), 2.1px -2.1px 0 var(--teal-ol), 6px 6px 0 var(--teal-deep), 7px 7px 0 var(--teal-deep), 8px 8px 0 var(--teal-deep), 9px 9px 0 var(--teal-deep), 10px 10px 0 var(--teal-deep), 11px 11px 0 var(--teal-deep), 12px 12px 0 var(--teal-deep);
+  --ts-lg: 3.5px 0.0px 0 var(--teal-ol), 3.0px 1.7px 0 var(--teal-ol), 1.8px 3.0px 0 var(--teal-ol), 0.0px 3.5px 0 var(--teal-ol), -1.7px 3.0px 0 var(--teal-ol), -3.0px 1.7px 0 var(--teal-ol), -3.5px 0.0px 0 var(--teal-ol), -3.0px -1.7px 0 var(--teal-ol), -1.8px -3.0px 0 var(--teal-ol), 0px -3.5px 0 var(--teal-ol), 1.8px -3.0px 0 var(--teal-ol), 3.0px -1.8px 0 var(--teal-ol), 4px 4px 0 var(--teal-deep), 5px 5px 0 var(--teal-deep), 6px 6px 0 var(--teal-deep), 7px 7px 0 var(--teal-deep);
+  --ts-md: 2.5px 0.0px 0 var(--teal-ol), 2.2px 1.2px 0 var(--teal-ol), 1.3px 2.2px 0 var(--teal-ol), 0.0px 2.5px 0 var(--teal-ol), -1.2px 2.2px 0 var(--teal-ol), -2.2px 1.2px 0 var(--teal-ol), -2.5px 0.0px 0 var(--teal-ol), -2.2px -1.2px 0 var(--teal-ol), -1.3px -2.2px 0 var(--teal-ol), 0px -2.5px 0 var(--teal-ol), 1.3px -2.2px 0 var(--teal-ol), 2.2px -1.3px 0 var(--teal-ol), 3px 3px 0 var(--teal-deep), 4px 4px 0 var(--teal-deep), 5px 5px 0 var(--teal-deep);
 
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --wobble: cubic-bezier(0.68, -0.6, 0.32, 1.6);
@@ -43,7 +50,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--brown);
+  background: var(--teal-deep);
   color: var(--cream);
   font-family: var(--f-ui);
   -webkit-font-smoothing: antialiased;
@@ -129,62 +136,31 @@ p {
   pointer-events: none;
 }
 
-.backdrop-rays {
+.backdrop-spiral {
   position: absolute;
-  width: 220vmax;
-  height: 220vmax;
-  left: 50%;
-  top: 38%;
-  margin: -110vmax 0 0 -110vmax;
-  animation: spin 140s linear infinite;
-  will-change: transform;
-}
-
-.backdrop-rays svg {
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+}
+.backdrop-spiral-spin {
+  transform-box: view-box;
+  animation: spin 180s linear infinite;
 }
 
-.backdrop-blob {
+.grain {
   position: absolute;
-  width: 70vmin;
-  height: 70vmin;
-  opacity: 0.9;
-  will-change: transform;
-}
-
-.backdrop-blob--a {
-  top: -18vmin;
-  left: -22vmin;
-  animation: drift-a 18s ease-in-out infinite alternate;
-}
-
-.backdrop-blob--b {
-  right: -20vmin;
-  bottom: 8vh;
-  width: 60vmin;
-  height: 60vmin;
-  animation: drift-b 22s ease-in-out infinite alternate;
-}
-
-.backdrop-floor {
-  position: absolute;
-  left: -40%;
-  right: -40%;
-  bottom: -2%;
-  height: 34vh;
-  transform: perspective(380px) rotateX(58deg);
-  transform-origin: 50% 100%;
-  border-top: 6px solid var(--brown);
-  animation: floor-slide 9s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .floater {
   position: absolute;
   animation: float 7s ease-in-out infinite alternate;
   will-change: transform;
-  filter: drop-shadow(3px 4px 0 rgba(48, 32, 30, 0.45));
+  filter: drop-shadow(3px 4px 0 rgba(90, 58, 46, 0.5));
 }
 
 @keyframes spin {
@@ -218,32 +194,44 @@ p {
 
 /* ---------- buttons ---------- */
 
+/* Racing-stripe buttons: cream body, vertical color stripes down the left edge */
 .btn {
+  --sw: 10px; /* stripe width */
+  --sg: 3px; /* cream gap between stripes */
+  --s1: var(--rose);
+  --s2: var(--pink);
+  --stripes: calc(2 * var(--sw) + var(--sg));
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5em;
-  border: 4px solid var(--brown);
-  border-radius: var(--blobby);
-  background: var(--btn-bg, var(--mustard));
-  color: var(--btn-fg, var(--brown));
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  background: linear-gradient(
+    90deg,
+    var(--s1) 0 var(--sw),
+    var(--cream) var(--sw) calc(var(--sw) + var(--sg)),
+    var(--s2) calc(var(--sw) + var(--sg)) var(--stripes),
+    var(--cream) var(--stripes) 100%
+  );
+  color: var(--teal-deep);
   font-family: var(--f-chunk);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   line-height: 1;
-  box-shadow: 0 7px 0 var(--brown), inset 0 -5px 0 rgba(48, 32, 30, 0.18), inset 0 4px 0 rgba(255, 255, 255, 0.35);
-  transform: rotate(-1.2deg);
+  box-shadow: 0 5px 0 var(--brown);
+  transform: rotate(-1deg);
   transition: transform 180ms var(--spring), box-shadow 120ms ease;
   white-space: nowrap;
 }
 
 .btn:hover {
-  transform: rotate(0.6deg) scale(1.03);
+  transform: rotate(0.5deg) scale(1.03);
 }
 
 .btn:active {
-  transform: translateY(5px) rotate(-1deg) scale(0.98);
-  box-shadow: 0 2px 0 var(--brown), inset 0 -3px 0 rgba(48, 32, 30, 0.18), inset 0 4px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(4px) rotate(-1deg) scale(0.98);
+  box-shadow: 0 1px 0 var(--brown);
 }
 
 .btn:disabled {
@@ -251,7 +239,7 @@ p {
   filter: saturate(0.4);
   cursor: not-allowed;
   animation: none;
-  transform: rotate(-1.2deg);
+  transform: rotate(-1deg);
 }
 
 .btn-icon {
@@ -259,62 +247,87 @@ p {
 }
 
 .btn--xl {
-  font-size: clamp(1.45rem, 7vw, 2.2rem);
-  padding: 0.55em 1em 0.5em;
-  min-height: 72px;
+  --sw: 16px;
+  --sg: 4px;
+  font-size: clamp(1.6rem, 8vw, 2.1rem);
+  padding: 0.55em 1em 0.5em calc(var(--stripes) + 0.75em);
+  min-height: 78px;
+  border-width: 4px;
+  border-radius: 20px;
+  box-shadow: 0 8px 0 var(--brown);
+}
+.btn--xl:active {
+  box-shadow: 0 2px 0 var(--brown);
 }
 .btn--lg {
-  font-size: 1.35rem;
-  padding: 0.6em 1.3em 0.55em;
+  --sw: 13px;
+  --sg: 3px;
+  font-size: 1.3rem;
+  padding: 0.6em 1.1em 0.55em calc(var(--stripes) + 0.8em);
   min-height: 58px;
+  border-radius: 16px;
+  box-shadow: 0 6px 0 var(--brown);
 }
 .btn--md {
-  font-size: 0.95rem;
-  padding: 0.75em 1.1em 0.7em;
+  font-size: 0.9rem;
+  padding: 0.75em 1em 0.7em calc(var(--stripes) + 0.85em);
   min-height: 50px;
 }
 .btn--sm {
-  font-size: 0.8rem;
-  padding: 0.6em 0.9em;
+  --sw: 7px;
+  --sg: 2px;
+  font-size: 0.78rem;
+  padding: 0.6em 0.85em 0.6em calc(var(--stripes) + 0.7em);
   min-height: 40px;
-  border-width: 3px;
+  border-radius: 11px;
   box-shadow: 0 4px 0 var(--brown);
 }
 
-.btn--mustard {
-  --btn-bg: var(--mustard);
-  --btn-fg: var(--brown);
+/* The hero button carries three stripes and a mustard drop on its label */
+.btn--primary {
+  --stripes: calc(3 * var(--sw) + 2 * var(--sg));
+  background: linear-gradient(
+    90deg,
+    var(--orange) 0 var(--sw),
+    var(--cream) var(--sw) calc(var(--sw) + var(--sg)),
+    var(--pink) calc(var(--sw) + var(--sg)) calc(2 * var(--sw) + var(--sg)),
+    var(--cream) calc(2 * var(--sw) + var(--sg)) calc(2 * var(--sw) + 2 * var(--sg)),
+    var(--teal) calc(2 * var(--sw) + 2 * var(--sg)) var(--stripes),
+    var(--cream) var(--stripes) 100%
+  );
 }
-.btn--pink {
-  --btn-bg: var(--pink);
-  --btn-fg: var(--cream);
-}
-.btn--orange {
-  --btn-bg: var(--orange);
-  --btn-fg: var(--cream);
-}
-.btn--teal {
-  --btn-bg: var(--teal);
-  --btn-fg: var(--cream);
-}
-.btn--cream {
-  --btn-bg: var(--cream);
-  --btn-fg: var(--brown);
-}
-.btn--lavender {
-  --btn-bg: var(--lavender);
-  --btn-fg: var(--brown);
-}
-.btn--purple {
-  --btn-bg: var(--purple);
-  --btn-fg: var(--cream);
+.btn--primary .btn-label {
+  text-shadow: 0.1em 0.1em 0 var(--mustard);
 }
 
-.btn--pink .btn-label,
-.btn--teal .btn-label,
-.btn--orange .btn-label,
-.btn--purple .btn-label {
-  text-shadow: 2px 2px 0 var(--brown);
+/* Each tone is a stripe pair */
+.btn--pink {
+  --s1: var(--rose);
+  --s2: var(--pink);
+}
+.btn--orange {
+  --s1: var(--mustard);
+  --s2: var(--orange);
+}
+.btn--teal {
+  --s1: var(--lime);
+  --s2: var(--teal);
+}
+.btn--lime {
+  --s1: var(--teal);
+  --s2: var(--lime);
+}
+.btn--cream {
+  --s1: var(--mustard);
+  --s2: var(--rose);
+}
+.btn--rose {
+  --s1: var(--pink);
+  --s2: var(--rose);
+}
+.btn--tealDeep {
+  --s1: var(--teal);
+  --s2: var(--teal-deep);
 }
 
 .btn--bounce {
@@ -328,10 +341,10 @@ p {
   0%,
   70%,
   100% {
-    transform: rotate(-1.2deg) scale(1);
+    transform: rotate(-1deg) scale(1);
   }
   78% {
-    transform: rotate(2deg) scale(1.06) translateY(-4px);
+    transform: rotate(2deg) scale(1.05) translateY(-4px);
   }
   86% {
     transform: rotate(-2.5deg) scale(0.98);
@@ -348,9 +361,9 @@ p {
   display: inline-grid;
   place-items: center;
   border: 3.5px solid var(--brown);
-  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
-  background: var(--btn-bg, var(--cream));
-  color: var(--btn-fg, var(--brown));
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--teal-deep);
   box-shadow: 0 5px 0 var(--brown);
   transition: transform 160ms var(--spring);
 }
@@ -368,92 +381,78 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: clamp(10px, 2.2vh, 20px);
-  padding: calc(18px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
+  padding: calc(clamp(24px, 6vh, 56px) + var(--safe-top)) 18px calc(clamp(24px, 5vh, 44px) + var(--safe-bottom));
   text-align: center;
 }
 
 .home-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-family: var(--f-ui);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   white-space: nowrap;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   color: var(--cream);
-  background: var(--brown);
-  padding: 6px 14px;
+  background: var(--teal-deep);
+  padding: 7px 15px;
   border-radius: 999px;
-  transform: rotate(-2deg);
-}
-.home-kicker .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mustard);
 }
 
-.home-logo {
-  width: min(94vw, 460px);
-  animation: logo-breathe 6s ease-in-out infinite;
-  filter: drop-shadow(0 10px 0 rgba(48, 32, 30, 0.35));
-}
 .logo {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+  margin: clamp(8px, 3vh, 34px) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--f-groovy);
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 0.8;
+  text-align: center;
+  transform: rotate(-5deg);
+  animation: logo-sway 7s ease-in-out infinite;
 }
-
-@keyframes logo-breathe {
+.logo-top {
+  font-size: clamp(46px, 15vw, 66px);
+  text-shadow: var(--ts-lg);
+}
+.logo-dome {
+  font-size: clamp(110px, 37vw, 160px);
+  letter-spacing: -0.015em;
+  margin-top: 0.06em;
+  text-shadow: var(--ts-xl);
+}
+@keyframes logo-sway {
   0%,
   100% {
-    transform: rotate(-1.5deg) scale(1);
+    transform: rotate(-5deg);
   }
   50% {
-    transform: rotate(1.5deg) scale(1.03);
+    transform: rotate(-3deg) translateY(-4px);
   }
 }
 
 .home-tagline {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  margin-top: clamp(10px, 3vh, 28px);
+  padding: 9px 18px;
+  background: var(--cream);
+  color: var(--teal-deep);
+  border: 3px solid var(--teal-deep);
+  border-radius: 16px;
+  box-shadow: 4px 5px 0 var(--teal-deep);
   font-family: var(--f-chunk);
-  font-size: clamp(1.15rem, 5.6vw, 1.6rem);
-  line-height: 1.05;
-  color: var(--cream);
-  text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 var(--brown);
-}
-.home-tagline span:first-child {
-  transform: rotate(-3deg) translateX(-10px);
-}
-.home-tagline span:last-child {
-  transform: rotate(2deg) translateX(14px);
-  color: var(--mustard);
-}
-
-.home-squiggle {
-  animation: squiggle 2.4s ease-in-out infinite alternate;
-}
-@keyframes squiggle {
-  from {
-    transform: translateX(-10px) rotate(-3deg);
-  }
-  to {
-    transform: translateX(10px) rotate(3deg);
-  }
+  font-size: clamp(0.85rem, 4.2vw, 1.05rem);
+  text-align: center;
+  transform: rotate(2deg);
 }
 
 .home-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  margin-top: 4px;
+  gap: 22px;
+  margin-top: auto;
+  padding-top: 18px;
 }
 .home-row {
   display: flex;
@@ -463,10 +462,10 @@ p {
 }
 .home-row .btn {
   font-size: 0.82rem;
-  padding: 0.75em 0.95em 0.7em;
+  padding: 0.75em 1em 0.7em calc(var(--stripes) + 0.8em);
 }
 .home-row .btn:nth-child(2) {
-  transform: rotate(1.5deg);
+  transform: rotate(1deg);
 }
 
 /* ---------- menu screens ---------- */
@@ -508,20 +507,17 @@ p {
   letter-spacing: 0.16em;
   font-size: 0.72rem;
   color: var(--cream);
-  opacity: 0.9;
+  text-shadow: 1px 1px 0 var(--teal-deep);
 }
 
 .screen-title {
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-  font-size: clamp(2rem, 10vw, 3.1rem);
+  font-size: clamp(2.2rem, 11vw, 3.3rem);
   line-height: 0.95;
-  color: var(--mustard);
-  letter-spacing: -0.01em;
-  text-shadow: -2px -2px 0 var(--brown), 2px -2px 0 var(--brown), -2px 2px 0 var(--brown), 2px 2px 0 var(--brown),
-    5px 5px 0 var(--pink), 8px 8px 0 var(--brown);
-  transform: rotate(-2deg);
+  color: var(--cream);
+  text-shadow: var(--ts-lg);
+  transform: rotate(-3deg);
 }
 
 .panel {
@@ -775,12 +771,10 @@ p {
 .step-body h2 {
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-  font-size: 1.55rem;
-  text-transform: uppercase;
+  font-size: 1.8rem;
   line-height: 1;
   margin-bottom: 6px;
-  color: var(--purple);
+  color: var(--teal-deep);
 }
 .step-body p {
   font-family: var(--f-ui);
@@ -817,7 +811,7 @@ p {
   background: var(--mustard);
 }
 .bubble--b {
-  background: var(--lavender);
+  background: var(--rose);
   animation-delay: 0.4s;
 }
 .bubble--c {
@@ -957,7 +951,7 @@ p {
     var(--mustard) 0 18px,
     var(--orange) 18px 36px,
     var(--pink) 36px 54px,
-    var(--lavender) 54px 72px,
+    var(--rose) 54px 72px,
     var(--teal) 72px 90px
   );
   background-size: 200% 100%;
@@ -1003,11 +997,9 @@ p {
   display: block;
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-size: 1.4rem;
   line-height: 1;
-  text-transform: uppercase;
-  color: var(--purple);
+  color: var(--teal-deep);
 }
 .mix-sub {
   display: block;
@@ -1136,10 +1128,8 @@ p {
   position: relative;
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-  font-size: clamp(1.05rem, 4.6vw, 1.45rem);
+  font-size: clamp(1.2rem, 5.2vw, 1.6rem);
   line-height: 0.95;
-  text-transform: uppercase;
   color: var(--sleeve-text);
   text-shadow: 2px 2px 0 var(--brown);
   -webkit-text-stroke: 0;
@@ -1253,10 +1243,8 @@ p {
 .tester-title {
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-size: 1.5rem;
-  text-transform: uppercase;
-  color: var(--purple);
+  color: var(--teal-deep);
 }
 .meter {
   position: relative;
@@ -1371,12 +1359,10 @@ p {
 .ready-title {
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-  font-size: clamp(3rem, 15vw, 4.6rem);
+  font-size: clamp(3.4rem, 17vw, 5rem);
   line-height: 0.85;
-  color: var(--mustard);
-  text-shadow: -3px -3px 0 var(--brown), 3px -3px 0 var(--brown), -3px 3px 0 var(--brown), 3px 3px 0 var(--brown),
-    7px 7px 0 var(--pink), 11px 11px 0 var(--brown);
+  color: var(--cream);
+  text-shadow: var(--ts-xl);
   margin-top: 40px;
 }
 .ready-title span {
@@ -1384,7 +1370,7 @@ p {
   animation: jiggle 1.6s var(--spring) infinite;
 }
 .ready-title span:last-child {
-  color: var(--cream);
+  color: var(--mustard);
   animation-delay: 0.2s;
 }
 @keyframes jiggle {
@@ -1402,7 +1388,7 @@ p {
   line-height: 1.4;
   max-width: 30ch;
   color: var(--cream);
-  text-shadow: 2px 2px 0 var(--brown);
+  text-shadow: 2px 2px 0 var(--teal-deep);
 }
 .ready-shout {
   font-family: var(--f-chunk);
@@ -1443,7 +1429,7 @@ p {
   font-size: 52vmin;
   line-height: 1;
   color: var(--cream);
-  text-shadow: 0.04em 0.04em 0 var(--purple), 0.08em 0.08em 0 var(--brown);
+  text-shadow: 0.04em 0.04em 0 var(--teal-deep), 0.08em 0.08em 0 var(--brown);
   animation: count-pop 900ms var(--wobble) both;
 }
 .countdown-hint {
@@ -1670,10 +1656,10 @@ p {
   box-shadow: 0 2px 0 var(--brown);
 }
 .tap--skip {
-  background: var(--pink);
+  background: linear-gradient(90deg, var(--rose) 0 12px, var(--cream) 12px 15px, var(--pink) 15px 100%);
 }
 .tap--correct {
-  background: var(--teal);
+  background: linear-gradient(90deg, var(--lime) 0 12px, var(--cream) 12px 15px, var(--teal) 15px 100%);
 }
 
 /* CORRECT! / SKIPPED! flash */
@@ -1705,7 +1691,7 @@ p {
   font-size: min(14.5vw, 24vh);
   line-height: 1;
   color: var(--cream);
-  text-shadow: 0.05em 0.05em 0 var(--brown), 0.1em 0.1em 0 var(--purple);
+  text-shadow: 0.05em 0.05em 0 var(--brown), 0.1em 0.1em 0 var(--teal-deep);
   animation: flash-pop 380ms var(--wobble) both;
 }
 .flash--skip .flash-text {
@@ -1756,7 +1742,7 @@ p {
   color: var(--brown);
   border: 4px solid var(--brown);
   border-radius: var(--blobby);
-  box-shadow: 8px 9px 0 var(--purple);
+  box-shadow: 8px 9px 0 var(--teal-deep);
   padding: 26px 24px;
   text-align: center;
   animation: pop-in 420ms var(--spring) backwards;
@@ -1764,9 +1750,8 @@ p {
 .pause-card h2 {
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-size: 2.6rem;
-  color: var(--purple);
+  color: var(--teal-deep);
 }
 
 .timesup {
@@ -1775,7 +1760,7 @@ p {
   z-index: 30;
   display: grid;
   place-items: center;
-  background: var(--purple);
+  background: var(--teal-deep);
   animation: flash-in 300ms ease-out both;
 }
 .timesup-text {
@@ -1806,12 +1791,10 @@ p {
   align-items: center;
   font-family: var(--f-groovy);
   font-weight: 900;
-  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
-  font-size: clamp(3.4rem, 17vw, 5.4rem);
+  font-size: clamp(3.6rem, 18vw, 5.6rem);
   line-height: 0.82;
-  color: var(--mustard);
-  text-shadow: -3px -3px 0 var(--brown), 3px -3px 0 var(--brown), -3px 3px 0 var(--brown), 3px 3px 0 var(--brown),
-    8px 8px 0 var(--pink), 12px 12px 0 var(--brown);
+  color: var(--cream);
+  text-shadow: var(--ts-xl);
 }
 .results-title span:first-child {
   transform: rotate(-4deg);
@@ -1819,7 +1802,7 @@ p {
 }
 .results-title span:last-child {
   transform: rotate(3deg);
-  color: var(--cream);
+  color: var(--mustard);
   animation: pop-in 600ms 120ms var(--spring) backwards;
 }
 .results-team {
@@ -1873,7 +1856,7 @@ p {
   font-family: var(--f-chunk);
   font-size: 1.35rem;
   color: var(--cream);
-  text-shadow: 3px 3px 0 var(--pink), 5px 5px 0 var(--brown);
+  text-shadow: 2px 2px 0 var(--pink), 4px 4px 0 var(--teal-deep);
   transform: rotate(-2deg);
 }
 

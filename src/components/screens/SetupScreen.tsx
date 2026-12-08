@@ -81,7 +81,7 @@ export default function SetupScreen({
         </div>
 
         <div className="menu-footer">
-          <Button tone="mustard" size="xl" bounce onClick={onStart} icon={<PlayIcon />} disabled={names.length === 0}>
+          <Button tone="primary" size="xl" bounce onClick={onStart} icon={<PlayIcon />} disabled={names.length === 0}>
             START GAME
           </Button>
         </div>

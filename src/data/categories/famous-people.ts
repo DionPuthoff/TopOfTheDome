@@ -5,7 +5,7 @@ export default defineCategory({
   id: "famous-people",
   name: "Famous People",
   blurb: "Legends of the history books",
-  sleeve: { bg: color.purple, ink: color.orange, text: color.cream, pattern: "stripes" },
+  sleeve: { bg: color.tealDeep, ink: color.orange, text: color.cream, pattern: "stripes" },
   illo: "bust",
   words: {
     easy: [

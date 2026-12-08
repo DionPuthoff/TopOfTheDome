@@ -3,7 +3,7 @@ import { useMemo, type CSSProperties } from "react";
 import { color } from "@/lib/design/tokens";
 import { Flower, Star } from "./shapes";
 
-const COLORS = [color.pink, color.mustard, color.orange, color.teal, color.lavender, color.cream];
+const COLORS = [color.pink, color.mustard, color.orange, color.teal, color.rose, color.cream];
 
 /** Stars, flowers and paper bits raining down. Pure CSS animation. */
 export default function Confetti({ count = 46 }: { count?: number }) {

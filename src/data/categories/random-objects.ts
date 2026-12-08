@@ -5,7 +5,7 @@ export default defineCategory({
   id: "random-objects",
   name: "Random Objects",
   blurb: "Stuff. Things. Doodads.",
-  sleeve: { bg: color.cream, ink: color.teal, text: color.brown, pattern: "checker" },
+  sleeve: { bg: color.cream, ink: color.rose, text: color.tealDeep, pattern: "checker" },
   illo: "lamp",
   words: {
     easy: [

@@ -5,7 +5,7 @@ export default defineCategory({
   id: "wildcard",
   name: "Wildcard",
   blurb: "Anything goes, baby",
-  sleeve: { bg: color.mustard, ink: color.pink, text: color.purple, pattern: "sunburst" },
+  sleeve: { bg: color.mustard, ink: color.pink, text: color.tealDeep, pattern: "sunburst" },
   illo: "dice",
   words: {
     easy: [

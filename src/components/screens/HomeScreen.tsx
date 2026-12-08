@@ -1,10 +1,7 @@
 "use client";
 import Backdrop from "@/components/decor/Backdrop";
 import Logo from "@/components/decor/Logo";
-import { Squiggle } from "@/components/decor/shapes";
 import Button from "@/components/ui/Button";
-import { GearIcon, PlayIcon, QuestionIcon } from "@/components/ui/Icons";
-import { color } from "@/lib/design/tokens";
 
 export default function HomeScreen({
   onPlay,
@@ -17,30 +14,20 @@ export default function HomeScreen({
 }) {
   return (
     <section className="screen home">
-      <Backdrop variant="home" checkerFloor />
+      <Backdrop variant="home" />
       <div className="home-inner">
-        <p className="home-kicker">
-          <span>Vol. 1</span>
-          <span className="dot" />
-          <span>A party game for foreheads</span>
-        </p>
-        <div className="home-logo">
-          <Logo className="logo" />
-        </div>
-        <div className="home-tagline">
-          <span>GET YOUR HEAD</span>
-          <span>IN THE GAME.</span>
-        </div>
-        <Squiggle width={150} stroke={color.mustard} className="home-squiggle" />
+        <p className="home-kicker">Vol. 1 · Far-out party game</p>
+        <Logo />
+        <p className="home-tagline">GET YOUR HEAD IN THE GAME.</p>
         <div className="home-actions">
-          <Button tone="mustard" size="xl" bounce onClick={onPlay} icon={<PlayIcon />}>
+          <Button tone="primary" size="xl" bounce onClick={onPlay}>
             PLAY
           </Button>
           <div className="home-row">
-            <Button tone="pink" size="md" onClick={onHowTo} icon={<QuestionIcon />}>
+            <Button tone="pink" size="md" onClick={onHowTo}>
               HOW TO PLAY
             </Button>
-            <Button tone="teal" size="md" onClick={onSettings} icon={<GearIcon />}>
+            <Button tone="orange" size="md" onClick={onSettings}>
               SETTINGS
             </Button>
           </div>

@@ -5,7 +5,7 @@ export default defineCategory({
   id: "sports",
   name: "Sports",
   blurb: "Game on, champ",
-  sleeve: { bg: color.lavender, ink: color.purple, text: color.brown, pattern: "stripes" },
+  sleeve: { bg: color.rose, ink: color.tealDeep, text: color.brown, pattern: "stripes" },
   illo: "ball",
   words: {
     easy: [

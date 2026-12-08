@@ -5,7 +5,7 @@ export default defineCategory({
   id: "animals",
   name: "Animals",
   blurb: "Flap, waddle, roar",
-  sleeve: { bg: color.teal, ink: color.mustard, text: color.cream, pattern: "waves" },
+  sleeve: { bg: color.lime, ink: color.teal, text: color.brown, pattern: "waves" },
   illo: "paw",
   words: {
     easy: [

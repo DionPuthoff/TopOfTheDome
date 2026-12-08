@@ -25,7 +25,7 @@ export default function PhoneHead({
     <figure className={`phonehead phonehead--${mode} ${className}`} style={{ width: size }}>
       <svg viewBox="0 0 200 200" width="100%" aria-hidden="true">
         {/* shoulders */}
-        <path d="M30 200 Q36 164 82 160 L118 160 Q164 164 170 200 Z" fill={c.purple} stroke={c.brown} strokeWidth={5} />
+        <path d="M30 200 Q36 164 82 160 L118 160 Q164 164 170 200 Z" fill={c.teal} stroke={c.brown} strokeWidth={5} />
         <g className="phonehead-head">
           <rect x="84" y="128" width="28" height="40" fill={c.cream} stroke={c.brown} strokeWidth={5} />
           {/* afro */}

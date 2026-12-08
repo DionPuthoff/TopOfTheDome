@@ -5,7 +5,7 @@ export default defineCategory({
   id: "places-travel",
   name: "Places & Travel",
   blurb: "Postcards from far out",
-  sleeve: { bg: color.teal, ink: color.cream, text: color.brown, pattern: "rings" },
+  sleeve: { bg: color.teal, ink: color.cream, text: color.brown, pattern: "spiral" },
   illo: "globe",
   words: {
     easy: [

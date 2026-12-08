@@ -4,20 +4,23 @@
  * use these when a color has to be passed into SVG or computed in JS.
  */
 export const color = {
-  orange: "#E66B35",
+  /** Haze Bloom palette: bright 70s poster inks on cream paper. */
+  pink: "#E31C79",
+  rose: "#E7A08D",
+  orange: "#EE5A24",
+  lime: "#A9C84B",
+  teal: "#3DB5B0",
+  tealDeep: "#126F69",
   mustard: "#F2C14E",
-  pink: "#E94E91",
-  purple: "#593B8F",
-  lavender: "#A58BE8",
-  teal: "#4CA99A",
-  cream: "#F7E9C9",
-  brown: "#30201E",
+  cream: "#FBF2DE",
+  /** Outline ink for strokes, borders and hard shadows. */
+  brown: "#5A3A2E",
 } as const;
 
 export type BrandColor = keyof typeof color;
 
 /** Pattern styles a card background can use. */
-export type PatternKind = "checker" | "sunburst" | "rings" | "stripes" | "dots" | "waves";
+export type PatternKind = "checker" | "sunburst" | "rings" | "stripes" | "dots" | "waves" | "spiral";
 
 export interface CardTheme {
   bg: string;
@@ -35,14 +38,14 @@ export interface CardTheme {
  * the word has to read from across a room.
  */
 export const cardThemes: CardTheme[] = [
-  { bg: color.purple, ink: color.lavender, text: color.cream, shadow: color.brown, pattern: "sunburst" },
-  { bg: color.mustard, ink: color.orange, text: color.brown, shadow: color.cream, pattern: "rings" },
-  { bg: color.pink, ink: color.purple, text: color.cream, shadow: color.brown, pattern: "checker" },
-  { bg: color.teal, ink: color.purple, text: color.cream, shadow: color.brown, pattern: "waves" },
-  { bg: color.cream, ink: color.pink, text: color.brown, shadow: color.mustard, pattern: "dots" },
-  { bg: color.brown, ink: color.orange, text: color.mustard, shadow: color.purple, pattern: "stripes" },
-  { bg: color.orange, ink: color.mustard, text: color.brown, shadow: color.cream, pattern: "sunburst" },
-  { bg: color.lavender, ink: color.purple, text: color.brown, shadow: color.cream, pattern: "checker" },
+  { bg: color.teal, ink: color.tealDeep, text: color.cream, shadow: color.tealDeep, pattern: "spiral" },
+  { bg: color.pink, ink: color.rose, text: color.cream, shadow: color.brown, pattern: "rings" },
+  { bg: color.cream, ink: color.rose, text: color.tealDeep, shadow: color.mustard, pattern: "dots" },
+  { bg: color.orange, ink: color.mustard, text: color.cream, shadow: color.brown, pattern: "spiral" },
+  { bg: color.lime, ink: color.teal, text: color.brown, shadow: color.cream, pattern: "waves" },
+  { bg: color.tealDeep, ink: color.teal, text: color.mustard, shadow: color.brown, pattern: "stripes" },
+  { bg: color.rose, ink: color.pink, text: color.brown, shadow: color.cream, pattern: "spiral" },
+  { bg: color.mustard, ink: color.orange, text: color.brown, shadow: color.cream, pattern: "checker" },
 ];
 
 export const motion = {
