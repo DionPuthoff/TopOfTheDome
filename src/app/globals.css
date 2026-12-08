@@ -1794,6 +1794,70 @@ p {
   color: var(--teal-deep);
 }
 
+/* ---------- confirm dialog ---------- */
+
+.confirm-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px 28px 24px 22px;
+  background: rgba(18, 111, 105, 0.72);
+  animation: flash-in 200ms ease-out both;
+}
+.confirm-card {
+  position: relative;
+  min-width: 0;
+  width: min(100%, 380px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 20px 22px;
+  text-align: center;
+  background: var(--cream);
+  color: var(--brown);
+  border: 4px solid var(--brown);
+  border-radius: var(--blobby);
+  box-shadow: 0 0 0 5px var(--pink), 0 0 0 9px var(--brown), 10px 14px 0 9px var(--teal-deep);
+  animation: pop-in 420ms var(--spring) backwards;
+}
+.confirm-flower {
+  position: absolute;
+  top: -26px;
+  left: -18px;
+  transform: rotate(-14deg);
+}
+.confirm-title {
+  font-family: var(--f-groovy);
+  font-weight: 900;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  line-height: 0.95;
+  color: var(--cream);
+  text-shadow: var(--ts-md);
+  transform: rotate(-2deg);
+}
+.confirm-body {
+  font-family: var(--f-ui);
+  font-size: 1rem;
+  line-height: 1.4;
+  max-width: 30ch;
+}
+.confirm-safe {
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.confirm-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
 .timesup {
   position: absolute;
   inset: 0;

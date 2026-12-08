@@ -1,9 +1,10 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Backdrop from "@/components/decor/Backdrop";
 import Confetti from "@/components/decor/Confetti";
 import { Smiley } from "@/components/decor/shapes";
 import Button from "@/components/ui/Button";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Fit from "@/components/ui/Fit";
 import { PlayIcon } from "@/components/ui/Icons";
 import { sfx } from "@/lib/feedback/audio";
@@ -34,6 +35,7 @@ export default function ResultsScreen({
   const { correct, skipped } = tally(round);
   const nextTeam = (round.team + 1) % teams;
   const leader = scores.length > 1 ? Math.max(...scores) : 0;
+  const [confirmHome, setConfirmHome] = useState(false);
 
   useEffect(() => {
     sfx.celebrate();
@@ -85,7 +87,7 @@ export default function ResultsScreen({
           <Button tone="primary" size="xl" bounce onClick={onPlayAgain} icon={<PlayIcon />}>
             {teams > 1 ? `TEAM ${nextTeam + 1}, GO!` : "PLAY AGAIN"}
           </Button>
-          <Button tone="cream" size="md" onClick={onHome}>
+          <Button tone="cream" size="md" onClick={() => setConfirmHome(true)}>
             RETURN HOME
           </Button>
         </div>
@@ -103,6 +105,20 @@ export default function ResultsScreen({
           </div>
         )}
       </div>
+      {confirmHome && (
+        <ConfirmDialog
+          title="End this game?"
+          body={
+            teams > 1
+              ? "The scoreboard will be wiped and you'll head back to the main screen."
+              : "This round's score will be cleared and you'll head back to the main screen."
+          }
+          cancelLabel="KEEP PLAYING"
+          confirmLabel="END GAME"
+          onCancel={() => setConfirmHome(false)}
+          onConfirm={onHome}
+        />
+      )}
     </section>
   );
 }
