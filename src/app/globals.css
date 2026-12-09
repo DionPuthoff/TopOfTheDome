@@ -1362,10 +1362,17 @@ p {
 
 /* ---------- get ready ---------- */
 
+/* Viewport units for this screen. When a portrait phone shows it turned
+   sideways (see "forced landscape" below), width and height swap. */
+.ready {
+  --rvw: 1vw;
+  --rvh: 1vh;
+  --rdvh: 100dvh;
+}
 .ready-inner {
   position: relative;
   z-index: 1;
-  min-height: 100dvh;
+  min-height: var(--rdvh);
   max-width: 520px;
   margin: 0 auto;
   display: flex;
@@ -2291,7 +2298,11 @@ p {
   .results-actions .btn--md {
     min-height: 44px;
   }
+}
 
+/* Get Ready, side by side: landscape phones, and portrait phones (which
+   show this screen turned sideways, so the player flips the phone) */
+@media (orientation: landscape) and (max-height: 540px), (orientation: portrait) and (max-width: 540px) {
   .ready-inner {
     max-width: 900px;
     justify-content: center;
@@ -2304,7 +2315,7 @@ p {
   .ready-cols {
     flex-direction: row;
     align-items: center;
-    gap: clamp(16px, 4vw, 40px);
+    gap: clamp(16px, calc(4 * var(--rvw)), 40px);
   }
   .ready-col {
     flex: 1 1 0;
@@ -2313,10 +2324,10 @@ p {
   }
   .ready-title {
     margin-top: 0;
-    font-size: clamp(2.4rem, 13vh, 3.4rem);
+    font-size: clamp(2.4rem, calc(13 * var(--rvh)), 3.4rem);
   }
   .ready-art {
-    width: clamp(100px, 34vh, 170px) !important;
+    width: clamp(100px, calc(34 * var(--rvh)), 170px) !important;
   }
   .ready-lede {
     display: none;
@@ -2336,6 +2347,41 @@ p {
   }
   .ready-col .notice strong {
     font-size: 0.95rem;
+  }
+}
+
+/* ---------- get ready: forced landscape on portrait phones ---------- */
+
+/* Before START, a phone held upright shows Get Ready rotated a quarter
+   turn, so the player turns the phone sideways to read it. Turned this way
+   (90deg clockwise), the content's top edge is the phone's right edge. */
+@media (orientation: portrait) and (max-width: 540px) {
+  .ready {
+    --rvw: 1vh;
+    --rvh: 1vw;
+    --rdvh: 100dvw;
+    --safe-top: env(safe-area-inset-right, 0px);
+    --safe-right: env(safe-area-inset-bottom, 0px);
+    --safe-bottom: env(safe-area-inset-left, 0px);
+    --safe-left: env(safe-area-inset-top, 0px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100dvh;
+    height: 100dvw;
+    min-height: 0;
+    overflow: hidden;
+    transform-origin: top left;
+    transform: rotate(90deg) translateY(-100%);
+  }
+  /* the notch now sits on the left, so pad the sides as well */
+  .ready-inner {
+    padding-left: calc(20px + var(--safe-left));
+    padding-right: calc(20px + var(--safe-right));
+  }
+  .ready-top {
+    left: calc(16px + var(--safe-left));
+    right: calc(16px + var(--safe-right));
   }
 }
 
