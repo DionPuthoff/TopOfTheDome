@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import Backdrop from "@/components/decor/Backdrop";
 import Logo from "@/components/decor/Logo";
 import Button from "@/components/ui/Button";
@@ -13,6 +14,16 @@ export default function HomeScreen({
   onHowTo: () => void;
   onSettings: () => void;
 }) {
+  // Inside the Par-Dee-On arcade the hub hides its own top bar, so offer the way back here.
+  const [inArcade, setInArcade] = useState(false);
+  useEffect(() => {
+    try {
+      setInArcade(window.self !== window.top);
+    } catch {
+      setInArcade(true); // a cross-origin parent can block the check: we are framed
+    }
+  }, []);
+
   return (
     <section className="screen home">
       <Backdrop variant="home" />
@@ -34,6 +45,16 @@ export default function HomeScreen({
               SETTINGS
             </Button>
           </div>
+          {inArcade && (
+            <Button
+              tone="cream"
+              size="md"
+              className="home-arcade"
+              onClick={() => window.parent.postMessage({ type: "par-dee-on:exit" }, "*")}
+            >
+              ◀ BACK TO ARCADE
+            </Button>
+          )}
         </div>
       </div>
     </section>
