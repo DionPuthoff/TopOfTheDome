@@ -48,6 +48,13 @@ export default function Game() {
     });
   }, []);
 
+  // Inside the Par-Dee-On arcade, tell the hub when a game is being played (from
+  // START GAME until the results), so it hides its top bar only then.
+  useEffect(() => {
+    if (window.parent === window) return;
+    window.parent.postMessage({ type: "par-dee-on:playing", playing: view === "round" }, "*");
+  }, [view]);
+
   const go = useCallback((v: View) => {
     setView(v);
     if (typeof window !== "undefined") window.scrollTo(0, 0);
