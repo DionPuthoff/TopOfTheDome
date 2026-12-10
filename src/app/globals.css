@@ -37,6 +37,11 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
+  /* Viewport units for the in-game screens. When a portrait phone shows
+     them turned sideways (see "forced landscape" below), width and height swap. */
+  --rvw: 1vw;
+  --rvh: 1vh;
+  --rdvh: 100dvh;
 }
 
 *,
@@ -1362,13 +1367,6 @@ p {
 
 /* ---------- get ready ---------- */
 
-/* Viewport units for this screen. When a portrait phone shows it turned
-   sideways (see "forced landscape" below), width and height swap. */
-.ready {
-  --rvw: 1vw;
-  --rvh: 1vh;
-  --rdvh: 100dvh;
-}
 .ready-inner {
   position: relative;
   z-index: 1;
@@ -1563,7 +1561,7 @@ p {
   background: rgba(48, 32, 30, 0.78);
   padding: 6px 12px;
   border-radius: 999px;
-  max-width: 50vw;
+  max-width: calc(50 * var(--rvw));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1607,8 +1605,8 @@ p {
   z-index: 2;
   top: calc(84px + var(--safe-top));
   bottom: calc(64px + var(--safe-bottom));
-  left: calc(4vw + var(--safe-left));
-  right: calc(4vw + var(--safe-right));
+  left: calc(4 * var(--rvw) + var(--safe-left));
+  right: calc(4 * var(--rvw) + var(--safe-right));
 }
 .play.has-taps .play-word-wrap {
   bottom: calc(150px + var(--safe-bottom));
@@ -1739,10 +1737,10 @@ p {
   position: relative;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 0 4vw;
+  padding: 0 calc(4 * var(--rvw));
   text-align: center;
   font-family: var(--f-chunk);
-  font-size: min(14.5vw, 24vh);
+  font-size: min(calc(14.5 * var(--rvw)), calc(24 * var(--rvh)));
   line-height: 1;
   color: var(--cream);
   text-shadow: 0.05em 0.05em 0 var(--brown), 0.1em 0.1em 0 var(--teal-deep);
@@ -2125,7 +2123,8 @@ p {
 
 /* ---------- landscape gameplay & small screens ---------- */
 
-@media (orientation: landscape) and (max-height: 520px) {
+/* Landscape phones, and portrait phones (which show gameplay turned sideways) */
+@media (orientation: landscape) and (max-height: 520px), (orientation: portrait) and (max-width: 540px) {
   .play-word-wrap {
     top: calc(66px + var(--safe-top));
     bottom: calc(46px + var(--safe-bottom));
@@ -2139,6 +2138,9 @@ p {
   .tap {
     min-height: 58px;
   }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
   .home-logo {
     width: min(60vw, 380px);
   }
@@ -2350,13 +2352,16 @@ p {
   }
 }
 
-/* ---------- get ready: forced landscape on portrait phones ---------- */
+/* ---------- in game: forced landscape on portrait phones ---------- */
 
-/* Before START, a phone held upright shows Get Ready rotated a quarter
-   turn, so the player turns the phone sideways to read it. Turned this way
-   (90deg clockwise), the content's top edge is the phone's right edge. */
+/* From Get Ready through the countdown, the cards and TIME'S UP, a phone
+   held upright shows the screen rotated a quarter turn, so the player turns
+   the phone sideways. Turned this way (90deg clockwise), the content's top
+   edge is the phone's right edge. Tilt reads gravity, so it is unaffected. */
 @media (orientation: portrait) and (max-width: 540px) {
-  .ready {
+  .ready,
+  .countdown,
+  .play {
     --rvw: 1vh;
     --rvh: 1vw;
     --rdvh: 100dvw;
@@ -2367,6 +2372,8 @@ p {
     position: fixed;
     top: 0;
     left: 0;
+    right: auto;
+    bottom: auto;
     width: 100dvh;
     height: 100dvw;
     min-height: 0;
