@@ -1446,6 +1446,16 @@ p {
   border-radius: var(--blobby-sm);
   transform: rotate(-2deg);
 }
+.ready-tilts {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+.ready-tilt .phonehead-label {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
 .ready-status {
   min-height: 44px;
   display: grid;
@@ -2168,8 +2178,8 @@ p {
   .home-inner {
     gap: 8px;
   }
-  .ready-art {
-    width: 140px !important;
+  .ready-tilt {
+    width: 120px !important;
   }
 }
 
@@ -2328,8 +2338,15 @@ p {
     margin-top: 0;
     font-size: clamp(2.4rem, calc(13 * var(--rvh)), 3.4rem);
   }
-  .ready-art {
-    width: clamp(100px, calc(34 * var(--rvh)), 170px) !important;
+  .ready-tilts {
+    gap: 12px;
+  }
+  .ready-tilt {
+    width: clamp(90px, calc(28 * var(--rvh)), 140px) !important;
+  }
+  .ready-tilt .phonehead-label {
+    font-size: 0.68rem;
+    padding: 4px 8px;
   }
   .ready-lede {
     display: none;
