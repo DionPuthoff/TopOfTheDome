@@ -69,7 +69,7 @@ export default function RoundScreen({
 
   // ---------- tilt ----------
   const handleActionRef = useRef<(a: TiltAction) => void>(() => undefined);
-  const { calibrate, isSteadyUpright } = useTilt({
+  const { calibrate } = useTilt({
     listening: tiltOn && phase !== "timesup",
     armed: tiltOn && phase === "play" && !feedback,
     config: SENSITIVITY_PRESETS[settings.sensitivity],
@@ -105,19 +105,6 @@ export default function RoundScreen({
     const id = window.setTimeout(() => setCount((c) => c - 1), 1000);
     return () => window.clearTimeout(id);
   }, [phase, count, calibrate, drawCard]);
-
-  // Auto-start when the phone is raised to the forehead and held still.
-  useEffect(() => {
-    if (phase !== "ready" || !tiltOn) return;
-    let steadySince = 0;
-    const id = window.setInterval(() => {
-      if (isSteadyUpright(22, 8)) {
-        if (!steadySince) steadySince = performance.now();
-        else if (performance.now() - steadySince > 900) startCountdown();
-      } else steadySince = 0;
-    }, 120);
-    return () => window.clearInterval(id);
-  }, [phase, tiltOn, isSteadyUpright, startCountdown]);
 
   // ---------- timer ----------
   const endRound = useCallback(() => {
@@ -370,7 +357,10 @@ function ReadyView({
             <span>GET</span> <span>READY!</span>
           </Fit>
         </h1>
-        <PhoneHead mode="hold" size={200} className="ready-art" />
+        <div className="ready-tilts" aria-label="Tilt down for correct, tilt up to skip">
+          <PhoneHead mode="down" size={150} label="TILT DOWN = CORRECT" className="ready-tilt tilt-demo--down" />
+          <PhoneHead mode="up" size={150} label="TILT UP = SKIP" className="ready-tilt tilt-demo--up" />
+        </div>
         </div>
         <div className="ready-col ready-col--go">
         <p className="ready-lede">Hold your phone against your forehead with the screen facing your friends.</p>
@@ -379,7 +369,7 @@ function ReadyView({
         <div className="ready-status">
           {tilt === "checking" && <span className="chip">Waking up the tilt sensor…</span>}
           {tilt === "available" && (
-            <span className="chip chip--good">Tilt is on · raise it to your forehead and hold still to start</span>
+            <span className="chip chip--good">Tilt is on · tap START NOW, then put the phone on your forehead</span>
           )}
           {tilt !== "checking" && tilt !== "available" && (
             <div className="notice">
